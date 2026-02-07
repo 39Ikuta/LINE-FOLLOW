@@ -1,0 +1,45 @@
+QUICK WAY TO FIND ESP32 IP ADDRESS FROM COM5
+=============================================
+
+METHOD 1: Using Arduino IDE Serial Monitor (EASIEST)
+-----------------------------------------------------
+1. Open Arduino IDE
+2. Go to Tools → Port → Select COM5
+3. Go to Tools → Serial Monitor (or press Ctrl+Shift+M)
+4. Set baud rate to: 115200 (bottom right of Serial Monitor)
+5. Press the RESET button on your ESP32
+6. Look for a line that says: "IP address: xxx.xxx.xxx.xxx"
+7. That's your IP address! (Usually 192.168.4.1 for AP mode)
+
+METHOD 2: Using Windows Command Prompt
+---------------------------------------
+1. Open Command Prompt
+2. Type: mode COM5:115200,N,8,1
+3. Type: type COM5
+4. Press RESET button on ESP32
+5. Look for IP address in the output
+6. Press Ctrl+C to stop
+
+METHOD 3: Check if ESP32 is in AP Mode
+---------------------------------------
+If your ESP32 is in Access Point (AP) mode:
+- Default IP is usually: 192.168.4.1
+- Connect your computer to the ESP32's WiFi network first
+- Then use 192.168.4.1 in the UI
+
+WHAT TO LOOK FOR IN SERIAL OUTPUT:
+-----------------------------------
+Look for lines like:
+  "IP address: 192.168.4.1"
+  "AP IP address: 192.168.4.1"
+  "Connected! IP address: 192.168.1.100"
+
+TROUBLESHOOTING:
+---------------
+- If you don't see any output: Make sure baud rate is 115200
+- If port is busy: Close Arduino IDE Serial Monitor
+- If no IP shown: Your ESP32 code might not be printing the IP
+- Try pressing RESET button on ESP32 to restart it
+
+
+
